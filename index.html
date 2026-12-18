@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Vijay Kumar Molakala — Profile</title>
+  <script>
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('vkm-theme'); } catch {}
+      const theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light; --bg:#f4f6f7; --surface:#fff; --surface-2:#f7f9f9; --ink:#172525; --muted:#62716f; --line:#dce4e2; --accent:#087f70; --accent-soft:#e5f4f0; --shadow:0 18px 55px #1529250c; }
+    :root[data-theme="dark"] { color-scheme:dark; --bg:#111918; --surface:#192321; --surface-2:#202c29; --ink:#edf4f1; --muted:#a0b2ad; --line:#34433f; --accent:#63cbb4; --accent-soft:#203a34; --shadow:0 18px 55px #0004; }
+    * { box-sizing:border-box }
+    body { margin:0; min-width:320px; background:var(--bg); color:var(--ink); font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif; transition:background .2s,color .2s }
+    button,input { font:inherit }
+    a { color:var(--accent); text-decoration:none }
+    a:hover { text-decoration:underline; text-underline-offset:3px }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    .shell { width:min(1050px,calc(100% - 48px)); margin:0 auto; padding:34px 0 52px }
+    .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px }
+    .wordmark,.eyebrow,.micro,.section-index,.role-date,.cmd-label { font:600 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.11em; text-transform:uppercase }
+    .wordmark { color:var(--muted); letter-spacing:.08em }
+    .theme-toggle { display:flex; align-items:center; gap:9px; padding:9px 13px; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:var(--surface); cursor:pointer; min-height:42px }
+    .theme-toggle:hover { border-color:var(--accent) }
+    .toggle-dot { width:9px; height:9px; border-radius:50%; background:var(--accent) }
+    .grid { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(310px,.88fr); gap:20px; align-items:stretch }
+    .card { border:1px solid var(--line); border-radius:18px; background:var(--surface); box-shadow:var(--shadow) }
+    .intro { padding:clamp(25px,5vw,48px); display:flex; flex-direction:column; min-height:360px }
+    .eyebrow { display:flex; align-items:center; gap:9px; color:var(--accent) }
+    .eyebrow:before { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent) }
+    .identity { display:flex; align-items:center; gap:19px; margin:32px 0 16px }
+    .monogram { width:72px; height:72px; flex:0 0 72px; display:grid; place-items:center; border:1px solid var(--line); border-radius:17px; color:var(--accent); background:var(--accent-soft); font:600 21px ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:-.08em }
+    h1 { margin:0; font:500 clamp(29px,5vw,46px)/1.05 Georgia,"Times New Roman",serif; letter-spacing:-.045em }
+    .role { margin:9px 0 0; color:var(--muted); font-size:14px }
+    .location { display:flex; align-items:center; gap:8px; margin:0; color:var(--muted); font-size:13px }
+    .location svg { width:15px; height:15px; color:var(--accent) }
+    .bio { max-width:48ch; margin:24px 0 26px; font-size:16px; line-height:1.7 }
+    .intro-foot { display:flex; align-items:center; gap:9px; margin-top:auto; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font:11px ui-monospace,SFMono-Regular,Consolas,monospace }
+    .intro-foot span { color:var(--accent) }
+    .side { display:grid; gap:20px; grid-template-rows:auto 1fr }
+    .panel { padding:24px 25px }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px }
+    h2 { margin:0; font-size:14px; font-weight:650; letter-spacing:-.01em }
+    .section-index { color:var(--muted); font-size:10px }
+    .roles { display:grid; gap:0 }
+    .role-row { display:grid; grid-template-columns:1fr auto; gap:8px 12px; padding:13px 0; border-top:1px solid var(--line) }
+    .role-row:first-child { padding-top:0; border-top:0 }
+    .role-title { font-size:14px; font-weight:600 }
+    .role-date { align-self:center; color:var(--muted); font-size:10px; letter-spacing:.02em; text-transform:none; text-align:right }
+    .company { grid-column:1/-1; color:var(--muted); font-size:12px }
+    .skills-panel { padding-bottom:22px }
+    .skills { position:relative; display:grid; gap:0 }
+    .skills:before { content:""; position:absolute; top:17px; bottom:21px; left:6px; width:1px; background:var(--line) }
+    .skill { position:relative; display:grid; grid-template-columns:14px 1fr; gap:12px; padding:0 0 18px; transition:background .25s }
+    .skill:last-child { padding-bottom:0 }
+    .node { z-index:1; width:13px; height:13px; margin-top:4px; border:3px solid var(--surface); border-radius:50%; background:var(--accent); box-shadow:0 0 0 1px var(--accent) }
+    .skill strong { display:block; margin-bottom:3px; font-size:13px }
+    .skill p { margin:0; color:var(--muted); font-size:12px; line-height:1.55 }
+    .skills.pulse .node { animation:nodePulse .8s ease-out both }
+    .skills.pulse .skill:nth-child(2) .node { animation-delay:.22s }
+    .skills.pulse .skill:nth-child(3) .node { animation-delay:.44s }
+    @keyframes nodePulse { 0%{box-shadow:0 0 0 1px var(--accent)} 45%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 20%,transparent)} 100%{box-shadow:0 0 0 1px var(--accent)} }
+    .links { display:grid; gap:10px }
+    .link-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; background:var(--surface-2); border:1px solid var(--line); border-radius:11px; min-height:48px; overflow-wrap:anywhere }
+    .link-row .micro { flex:none; color:var(--muted); font-size:9px }
+    .link-row a { font-size:13px; font-weight:600 }
+    .command { margin-top:20px; padding:20px 22px }
+    .command-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px }
+    .command-title { display:flex; gap:9px; align-items:center }
+    .cmd-icon { display:grid; place-items:center; width:25px; height:25px; border-radius:7px; background:var(--accent-soft); color:var(--accent); font:600 13px ui-monospace,monospace }
+    .command-title h2 { font-size:13px }
+    .shortcut { color:var(--muted); font:11px ui-monospace,monospace }
+    .input-wrap { display:flex; gap:8px }
+    #ask-input { min-width:0; flex:1; height:46px; padding:0 14px; border:1px solid var(--line); border-radius:10px; color:var(--ink); background:var(--surface-2) }
+    #ask-input::placeholder { color:var(--muted) }
+    .ask-button { min-width:86px; min-height:46px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-weight:650; cursor:pointer }
+    :root[data-theme="dark"] .ask-button { color:#10201c }
+    .ask-button:hover { filter:brightness(1.08) }
+    .suggestions { display:flex; flex-wrap:wrap; gap:7px; margin-top:11px }
+    .suggestion { border:1px solid var(--line); border-radius:999px; padding:6px 10px; min-height:34px; color:var(--muted); background:transparent; font:11px ui-monospace,monospace; cursor:pointer }
+    .suggestion:hover { color:var(--accent); border-color:var(--accent) }
+    .answer { min-height:24px; margin:13px 0 0; color:var(--muted); font-size:13px; line-height:1.6 }
+    .answer:empty { display:none }
+    .answer strong,.answer a { color:var(--ink) }
+    .copy-email { user-select:text }
+    .highlight .skill { border-radius:8px; background:var(--accent-soft); box-shadow:0 0 0 7px var(--accent-soft) }
+    .highlight .skills-panel { border-color:var(--accent) }
+    .highlight .skills { animation:highlightFade 2.4s ease-out }
+    @keyframes highlightFade { 0%,60% { filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 35%,transparent)) } 100% { filter:none } }
+    @media(max-width:720px) { .shell{width:min(100% - 32px,560px);padding:21px 0 34px}.grid{grid-template-columns:1fr;gap:14px}.intro{min-height:0;padding:25px}.identity{margin:25px 0 14px}.side{gap:14px}.panel{padding:21px}.command{margin-top:14px;padding:19px} }
+    @media(max-width:380px) { .shell{width:calc(100% - 24px)}.identity{gap:13px}.monogram{width:58px;height:58px;flex-basis:58px;border-radius:14px}h1{font-size:29px}.role{font-size:12px}.panel{padding:18px}.role-row{grid-template-columns:1fr}.role-date{text-align:left}.company{grid-column:1}.link-row{align-items:flex-start;flex-direction:column;gap:5px} }
+    @media(prefers-reduced-motion:reduce) { *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="wordmark">Personal profile <span aria-hidden="true">/</span> 01</div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="toggle-dot" aria-hidden="true"></span><span id="theme-label">Light mode</span></button>
+    </header>
+    <div class="grid">
+      <section class="card intro" aria-labelledby="name">
+        <div class="eyebrow">Backend · AI systems</div>
+        <div class="identity"><div class="monogram" aria-label="VM monogram">VM</div><div><h1 id="name"></h1><p class="role" id="headline"></p></div></div>
+        <p class="location"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.7"/></svg><span id="location"></span></p>
+        <p class="bio" id="bio"></p>
+        <div class="intro-foot"><span aria-hidden="true">●</span> Building for production</div>
+      </section>
+      <div class="side">
+        <section class="card panel" id="experience-panel" aria-labelledby="experience-heading">
+          <div class="panel-head"><h2 id="experience-heading">Experience</h2><span class="section-index">01 / Work</span></div>
+          <div class="roles" id="roles"></div>
+        </section>
+        <section class="card panel skills-panel" id="skills-panel" aria-labelledby="skills-heading">
+          <div class="panel-head"><h2 id="skills-heading">Skills</h2><span class="section-index">02 / Stack</span></div>
+          <div class="skills" id="skills"></div>
+        </section>
+      </div>
+    </div>
+    <section class="card panel command" aria-labelledby="ask-heading">
+      <div class="command-top"><div class="command-title"><span class="cmd-icon" aria-hidden="true">&gt;_</span><h2 id="ask-heading">Ask my card</h2></div><span class="shortcut">press / to focus</span></div>
+      <form id="ask-form" role="search"><div class="input-wrap"><input id="ask-input" type="text" autocomplete="off" aria-label="Ask my card" aria-describedby="ask-hint" placeholder="Try “skills” or “copy email”…"><button class="ask-button" type="submit">Ask <span aria-hidden="true">↵</span></button></div></form>
+      <div class="suggestions" id="ask-hint" aria-label="Available commands"></div>
+      <p class="answer" id="answer" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+  </main>
+  <script>
+    const profile = {
+      name: "Vijay Kumar Molakala",
+      role: "Senior Software Engineer, Backend & AI Systems",
+      location: "Bengaluru",
+      bio: "I build backend systems and LLM-powered workflows that hold up in production.",
+      experience: [
+        { title: "Senior Software Engineer", dates: "Feb 2026 to present", company: "Amoga Software" },
+        { title: "Software Engineer", dates: "Apr 2024 to Feb 2026", company: "Amoga Software" },
+        { title: "Intern", dates: "Oct 2023 to Apr 2024", company: "Amoga Software" }
+      ],
+      skills: [
+        { title: "Python (Django, FastAPI)", detail: "APIs for a multi-tenant SaaS platform" },
+        { title: "LLM and RAG pipelines", detail: "OpenAI and Anthropic integrations" },
+        { title: "Temporal and AWS", detail: "reliable workflow orchestration" }
+      ],
+      website: "vijaystack.netlify.app",
+      email: "vijaymolakala18@gmail.com"
+    };
+    const $ = (selector) => document.querySelector(selector);
+    $('#name').textContent = profile.name;
+    $('#headline').textContent = profile.role;
+    $('#location').textContent = profile.location;
+    $('#bio').textContent = profile.bio;
+    $('#roles').innerHTML = profile.experience.map(item => `<article class="role-row"><div class="role-title">${escapeHTML(item.title)}</div><div class="role-date">${escapeHTML(item.dates)}</div><div class="company">${escapeHTML(item.company)}</div></article>`).join('');
+    $('#skills').innerHTML = profile.skills.map(item => `<article class="skill"><span class="node" aria-hidden="true"></span><div><strong>${escapeHTML(item.title)}</strong><p>${escapeHTML(item.detail)}</p></div></article>`).join('');
+    $('#ask-hint').innerHTML = ['skills','experience','contact','copy email','theme'].map(command => `<button class="suggestion" type="button" data-command="${command}">${command}</button>`).join('');
+    function escapeHTML(text) { return text.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
+
+    const root = document.documentElement;
+    const toggle = $('#theme-toggle');
+    function setTheme(theme, persist = true) {
+      root.dataset.theme = theme;
+      const next = theme === 'dark' ? 'light' : 'dark';
+      toggle.setAttribute('aria-label', `Switch to ${next} mode`);
+      $('#theme-label').textContent = `${theme[0].toUpperCase()}${theme.slice(1)} mode`;
+      if (persist) { try { localStorage.setItem('vkm-theme', theme); } catch {} }
+    }
+    setTheme(root.dataset.theme || 'light', false);
+    toggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+    const input = $('#ask-input'), answer = $('#answer');
+    function respond(raw) {
+      const query = raw.trim().toLowerCase();
+      if (!query) { answer.textContent = 'Try skills, experience, contact, copy email, or theme.'; return; }
+      const output = (html) => { answer.innerHTML = html; };
+      if (/copy\s*e-?mail|copy/.test(query) && /mail|email|copy/.test(query)) {
+        const showFallback = () => { answer.innerHTML = 'Copying is unavailable. Select this email: <span class="copy-email"></span>'; answer.querySelector('.copy-email').textContent = profile.email; };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(profile.email).then(() => { answer.textContent = `Copied ${profile.email} to clipboard.`; }).catch(showFallback);
+        else showFallback();
+      } else if (/skill|stack/.test(query)) {
+        $('#skills-panel').classList.add('highlight');
+        window.setTimeout(() => $('#skills-panel').classList.remove('highlight'), 2600);
+        output(`Skills: ${profile.skills.map(item => `<strong>${escapeHTML(item.title)}</strong> — ${escapeHTML(item.detail)}`).join('<br>')}`);
+      } else if (/experience|role|work|date/.test(query)) {
+        output(`Experience at ${escapeHTML(profile.experience[0].company)}: ${profile.experience.map(item => `${escapeHTML(item.title)} (${escapeHTML(item.dates)})`).join('; ')}.`);
+      } else if (/contact|link|website|email/.test(query)) {
+        output(`Website: <a href="https://${escapeHTML(profile.website)}" target="_blank" rel="noreferrer">${escapeHTML(profile.website)}</a> · Email: <a href="mailto:${escapeHTML(profile.email)}">${escapeHTML(profile.email)}</a>`);
+      } else if (/theme|mode|dark|light/.test(query)) {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(next); answer.textContent = `Switched to ${next} mode.`;
+      } else {
+        answer.textContent = 'I didn’t recognize that. Available commands: skills, experience, contact, copy email, theme.';
+      }
+    }
+    $('#ask-form').addEventListener('submit', event => { event.preventDefault(); respond(input.value); });
+    $('#ask-hint').addEventListener('click', event => { const button = event.target.closest('[data-command]'); if (!button) return; input.value = button.dataset.command; respond(button.dataset.command); });
+    document.addEventListener('keydown', event => {
+      if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) { event.preventDefault(); input.focus(); }
+      if (event.key === 'Escape' && document.activeElement === input) { input.value = ''; answer.textContent = ''; }
+    });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => $('#skills').classList.add('pulse'));
+  </script>
+</body>
+</html>
